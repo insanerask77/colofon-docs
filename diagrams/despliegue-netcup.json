@@ -31,7 +31,7 @@
       "x": 500, "y": 248, "w": 280, "h": 56, "zone": "host" }
   ],
   "edges": [
-    { "from": "npm", "to": "host", "kind": "accent",
+    { "from": "npm", "toZone": "host", "kind": "accent",
       "points": [[152, 212], [192, 212]] }
   ],
   "kindNames": { "focal": "Entrada pública" },
