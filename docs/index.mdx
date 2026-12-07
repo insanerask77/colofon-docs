@@ -1,0 +1,40 @@
+---
+title: Documentación de colofon
+description: Qué es este sitio, cómo se lee su documentación y cómo se escribe y publica
+updated: 2026-12-07
+open_questions:
+  - ¿Este sitio debe documentar también el despliegue propio (servidor, proxy y contenedores) o solo el uso de la plataforma?
+  - ¿El repositorio `colofon-docs` se queda público o pasa a privado cuando tenga contenido propio?
+---
+
+Este sitio publica la documentación de **colofon**, la plataforma que lo sirve: un sitio que clona un repositorio git de contenido, lo valida y lo publica como páginas, catálogo y diagramas. Aquí se explica qué es este sitio en concreto, cómo se lee y cómo se escribe lo que hay en él.
+
+| | |
+| --- | --- |
+| Sitio | https://colofon.madolell.com |
+| Repositorio de contenido | `insanerask77/colofon-docs`, en GitHub |
+| Código de la plataforma | `https://github.com/Nonetss/colofon` |
+| Formato | MDX sin código, con catálogo en YAML y diagramas en JSON |
+
+## Por dónde empezar
+
+- Si solo quieres **leer**: [cómo se lee una página](sitio/lector.mdx) explica la barra lateral, la búsqueda y cómo copiar una tabla o una página en Markdown.
+- Si quieres que **un agente** consulte este sitio o escriba en él: [configurar un agente](usar/agente.mdx) instala sus skills y conecta su MCP.
+- Si vas a **documentar otro proyecto** aquí: [dar de alta un repositorio](usar/repositorios.mdx) es el primer paso.
+- Si vas a **editar estas páginas**: [la estructura del repositorio](escribir/estructura.mdx) y [cómo se escribe una página](escribir/paginas.mdx).
+
+## Cómo está montado
+
+El sitio no compila nada: el repositorio guarda solo contenido (páginas, datos y diagramas) y la plataforma lo lee en cada sincronización. Un error en un fichero se reporta y el resto se publica igual; las declaraciones (`doc.config.yaml`, `menu.yaml`) son lo único que, si se rompe, mantiene la última versión válida en vez de desaparecer.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Saber qué es colofon y qué hay en este sitio | [Qué es este sitio](sitio/que-es.mdx) |
+| Entender la barra lateral, la búsqueda y las tablas | [Cómo se lee una página](sitio/lector.mdx) |
+| Conectar mi agente a este sitio | [Configurar un agente](usar/agente.mdx) |
+| Saber qué puede hacer el MCP | [El MCP de la documentación](usar/mcp.mdx) |
+| Publicar la documentación de mi proyecto | [Dar de alta un repositorio](usar/repositorios.mdx) |
+| Escribir o cambiar una página sin romper el sitio | [Escribir una página](escribir/paginas.mdx) |
+| Ver por qué la plataforma me reporta un problema | [Publicar y comprobar](escribir/publicar.mdx) |
