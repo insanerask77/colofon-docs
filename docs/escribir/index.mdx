@@ -1,0 +1,28 @@
+---
+title: Escribir la documentación
+description: Qué guarda el repositorio de este sitio, cómo se escribe una página que valide y cómo se publica sin romper nada
+updated: 2026-12-07
+---
+
+El repositorio de este sitio, `insanerask77/colofon-docs`, guarda solo contenido: páginas, datos del catálogo, diagramas y, si hiciera falta, estilos y skills servidas. Nada se compila ni se ejecuta; la plataforma lee los ficheros y publica lo que pasa la validación.
+
+## El orden en que conviene aprenderlo
+
+- **La estructura** dice qué fichero va dónde y cuáles son declaraciones y cuáles contenido. Es lo primero porque explica por qué un error en un fichero puede afectar a muchos.
+- **La página** es la unidad de trabajo diaria: su cabecera, su cuerpo y las tres piezas que la plataforma dibuja.
+- **La publicación** cierra el ciclo: cómo se sube un cambio, qué valida la plataforma y qué hacer con lo que reporta.
+
+## Las tres reglas que más se olvidan
+
+- Nada de código en el MDX: ni `import`, ni expresiones entre llaves, ni un `<` suelto en el texto.
+- Cada página que no es la portada de su sección lleva un `order`, y ninguna lleva `icon`: los iconos van en `menu.yaml`.
+- Toda página tiene que estar en el menú, directa o dentro de una carpeta que el menú muestra. Si no, cae en «Otros».
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver el árbol de ficheros y qué hace cada uno | [Estructura del repositorio](estructura.mdx) |
+| Escribir o cambiar una página | [Escribir una página](paginas.mdx) |
+| Publicar un cambio y leer los reportes | [Publicar y comprobar](publicar.mdx) |
+| Conectar un agente que escriba aquí | [Configurar un agente](../usar/agente.mdx) |
