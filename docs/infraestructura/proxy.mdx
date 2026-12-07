@@ -1,0 +1,114 @@
+---
+title: El proxy y los dominios
+description: Los 33 dominios de Nginx Proxy Manager, a qué servicio y a qué máquina va cada uno, y cuáles ya no sirven
+order: 6
+updated: 2026-12-07
+open_questions:
+  - El stream de NPM declara el puerto 80 hacia localhost:1234, pero el 80 lo ocupa el propio NPM. ¿Sigue activo o es un resto?
+  - Los 92 certificados que no usa ningún host, ¿se pueden borrar ya o hay alguno reservado para un dominio que se va a volver a montar?
+  - ¿Qué dominios sirve Traefik en EasyPanel? No se han mirado sus etiquetas.
+---
+
+**Nginx Proxy Manager 2.17.1** corre como contenedor en Hetzner Main y es la única puerta de entrada. Hoy sirve **33 dominios, todos habilitados**: 12 hacia servicios de la propia máquina, 19 hacia NetCup y 2 hacia EasyPanel.
+
+El panel se abre en `https://proxy.madolell.com`, que apunta al puerto 81 de `localhost`.
+
+## Hetzner Main
+
+| Dominio | Destino | Certificado |
+| --- | --- | --- |
+| proxy.madolell.com | localhost:81 | sin TLS |
+| colofon.madolell.com | localhost:4444 | 182 |
+| n8n.madolell.com | localhost:5678 | 45 |
+| term.madolell.com | localhost:6989 | 128 |
+| auth.madolell.com | localhost:4180 | 136 |
+| pocketid.madolell.com | localhost:1411 | 134 |
+| zot.madolell.com | localhost:5000 | 135 |
+| rafa.madolell.com | localhost:8443 | 43 |
+| rafael.madolell.com | localhost:8443 | 106 |
+| update.madolell.com | localhost:9412 | 129 |
+| f2bmain.madolell.com | localhost:9999 | 152 |
+| devops.madolell.com | localhost:3231 | 137 |
+
+## NetCup
+
+| Dominio | Destino | Certificado |
+| --- | --- | --- |
+| aliasvault.madolell.com, email.madolell.com | 100.126.171.27:9480 | 157 |
+| tabernetes.madolell.com | 100.126.171.27:8977 | 180 |
+| contable.madolell.com | 100.126.171.27:8085 | 164 |
+| skills.1o1.zip | 100.126.171.27:8085 | 178 |
+| privacy.madolell.com | 100.126.171.27:8099 | 177 |
+| postiz.madolell.com | 100.126.171.27:4007 | 176 |
+| itools.madolell.com | 100.126.171.27:3030 | 154 |
+| ideas.madolell.com | 100.126.171.27:3000 | 148 |
+| vault.madolell.com | 100.126.171.27:8003 | 163 |
+| ts.madolell.com | 100.126.171.27:8086 | 172 |
+| f2bnet.madolell.com, fail2ban2.madolell.com | 100.126.171.27:9999 | 158 |
+| changes.madolell.com | 100.126.171.27:5000 | 173 |
+| vc.madolell.com | 100.126.171.27:8095 | 174 |
+| fotos.madolell.com | 100.126.171.27:2283 | 168 |
+| notion.madolell.com | 100.126.171.27:3040 | 149 |
+| odoo.madolell.com | 100.126.171.27:8069 | 166 |
+| docker-net.madolell.com | 100.126.171.27:7000 | 167 |
+| chatbotx.madolell.com | 100.126.171.27:8110 | 179 |
+
+## EasyPanel
+
+| Dominio | Destino | Certificado |
+| --- | --- | --- |
+| nod.madolell.com | 100.127.158.6:4310 | 181 |
+| f2beasy.madolell.com, fail2ban.madolell.com | 100.127.158.6:9999 | 159 |
+
+## Dominios que ya no sirven
+
+Ocho entradas apuntan a un puerto donde **no escucha ningún proceso**. El dominio resuelve, NPM intenta reenviar y la respuesta es un error del proxy:
+
+| Dominio | Puerto | Máquina |
+| --- | --- | --- |
+| devops.madolell.com | 3231 | Hetzner Main |
+| changes.madolell.com | 5000 | NetCup |
+| vc.madolell.com | 8095 | NetCup |
+| fotos.madolell.com | 2283 | NetCup |
+| notion.madolell.com | 3040 | NetCup |
+| odoo.madolell.com | 8069 | NetCup |
+| docker-net.madolell.com | 7000 | NetCup |
+| chatbotx.madolell.com | 8110 | NetCup |
+
+Y una novena entrada nunca pudo funcionar: `oauth.tempalte.off` reenvía a `templa:20`, un nombre que no resuelve y un puerto imposible. El dominio tiene una errata (`.off` no es un TLD real) y no tiene certificado.
+
+No se ha borrado ninguna. Limpiarlas es una escritura en NPM y no se ha hecho sin permiso.
+
+## Redirecciones
+
+Cinco, de las que tres están activas:
+
+| Desde | Hacia | Estado |
+| --- | --- | --- |
+| madolell.com | rafa.madolell.com | activa |
+| pay.madolell.com | madolell.gumroad.com | activa |
+| beszel.madolell.com | beszel.easypanel.madolell.com | activa |
+| docs.madolell.com | docs.easypanel.madolell.com | desactivada |
+| icloud.madolell.com | icloud.easypanel.madolell.com | desactivada |
+
+## Certificados
+
+- **123 en total**, de los que **31 los usa un host** y 92 no los usa ninguno.
+- **37 están caducados**, todos huérfanos: 27 `.tk`, 6 `.com`, 3 `.zip` y 1 `.es`. Ningún host en uso sirve un certificado vencido.
+- Renovación: todos los que están en uso van por reto HTTP y se renovaron el 7 de diciembre.
+- Los dos que caducan antes, en 41 y 43 días, son los de `changes.` y `vc.`, que además están en la lista de dominios que ya no sirven.
+
+## Listas de acceso
+
+Hay tres, y protegen los paneles de fail2ban (`f2bmain`, `f2bnet`, `f2beasy`) y `vc.madolell.com`. El resto de dominios son públicos.
+
+## Streams
+
+NPM declara **un solo stream**: puerto 80 entrante hacia `localhost:1234`, TCP y UDP, habilitado. Es raro, porque el puerto 80 de esa máquina lo escucha NPM para el tráfico HTTP normal. Queda como pregunta abierta si sigue teniendo efecto.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver qué corre en cada máquina | [Hetzner Main](hetzner.mdx), [NetCup](netcup.mdx) y [EasyPanel](easypanel.mdx) |
+| Volver al mapa general | [Infraestructura](index.mdx) |
