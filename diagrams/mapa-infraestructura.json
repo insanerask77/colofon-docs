@@ -27,7 +27,7 @@
   ],
   "edges": [
     { "from": "internet", "to": "npm", "kind": "accent",
-      "points": [[108, 96], [108, 140]], "label": "HTTPS:443", "at": [112, 122], "anchor": "start" },
+      "points": [[108, 96], [108, 140]], "label": "HTTPS:443", "at": [120, 122], "anchor": "start" },
     { "from": "npm", "to": "hetzner", "kind": "accent",
       "points": [[176, 192], [204, 192], [204, 68], [240, 68]] },
     { "from": "npm", "to": "netcup",
