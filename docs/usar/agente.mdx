@@ -1,0 +1,64 @@
+---
+title: Configurar un agente
+description: Instalar las skills que sirve el sitio y conectar su MCP con una API key, para que un agente lea y escriba la documentación
+order: 1
+updated: 2026-12-07
+---
+
+Un agente necesita dos cosas para trabajar con este sitio: las skills que enseñan a leerlo y a escribir en él, y el MCP que le da las herramientas para hacerlo. Las skills son públicas; el MCP y las páginas necesitan una API key.
+
+El procedimiento completo, siempre al día, es el de «Configurar tu agente» en https://colofon.madolell.com/llms.txt. Lo de abajo es el resumen y el porqué.
+
+## 1. Instalar las skills
+
+El índice está en `https://colofon.madolell.com/.well-known/agent-skills/index.json`, en formato de descubrimiento de Agent Skills. Con la API key en `x-api-key` llegan también las skills de cada proyecto; sin ella, solo las de la plataforma.
+
+1. Lee el índice.
+2. Para cada skill, descarga su `url` y comprueba antes de guardarla que su SHA-256 coincide con el `digest` del índice. Si no coincide, sáltala y avisa.
+3. Si su `type` es `skill-md`, guarda el fichero como `<nombre>/SKILL.md`. Si es `archive`, extrae el `.tar.gz` en `<nombre>/`.
+4. Borra las skills que instalaste desde aquí y que el índice ya no lista.
+5. Repite el proceso cuando el índice muestre otro digest: así se actualizan.
+
+| Skill | Para qué |
+| --- | --- |
+| `colofon` | Leer y usar el sitio: su índice, el Markdown de cada página, el MCP y sus herramientas |
+| `colofon-documentation` | El mapa del repositorio: qué va en cada carpeta y qué skill cargar antes de tocar algo |
+| `colofon-docs`, `colofon-catalog`, `colofon-diagrams`, `colofon-styles`, `colofon-skills` | Escribir páginas, datos, diagramas, estilos y skills servidas |
+| `colofon-new-page`, `colofon-new-diagram`, `colofon-check`, `colofon-review`, `colofon-pending`, `colofon-questions` | Las tareas repetidas: crear, revisar, comprobar y cerrar preguntas |
+
+## 2. Crear una API key
+
+En https://colofon.madolell.com/me/api-keys. La clave se envía en la cabecera `x-api-key: <tu clave>` y no se guarda en ningún fichero que no sea la configuración del agente. Si se filtra, se revoca y se crea otra.
+
+## 3. Conectar el MCP
+
+El servidor está en `https://colofon.madolell.com/mcp`, también con la key en `x-api-key`. En un cliente que acepte MCP por HTTP, la configuración es la dirección y esa cabecera. En Claude Code, primero la key en un fichero que solo puede leer el usuario y después el MCP, que la lee de ahí en cada conexión:
+
+```sh
+(umask 077 && mkdir -p ~/.config/colofon && printf '%s' 'TU_CLAVE' > ~/.config/colofon/colofon.madolell.com.key)
+claude mcp add-json colofon --scope user '{"type":"http","url":"https://colofon.madolell.com/mcp","headersHelper":"echo \"{\\\"x-api-key\\\":\\\"$(cat ~/.config/colofon/colofon.madolell.com.key)\\\"}\""}'
+```
+
+Para cambiar la key se sobrescribe el fichero y se reconecta el MCP; el hook y el MCP la leen de ahí.
+
+## Qué cambia con la key
+
+- **Sin key:** skills de la plataforma, y el sitio público.
+- **Con key:** skills de los proyectos, el índice y el Markdown de cada página, y el MCP con sus herramientas de lectura y escritura.
+- **Con una key de administrador:** además, los repositorios de la plataforma y las herramientas de configuración de MCP.
+
+## Cuando algo falla
+
+| Síntoma | Causa | Qué hacer |
+| --- | --- | --- |
+| El índice solo lista skills `colofon-*` | La petición no llevó la key | Repite la descarga con `x-api-key` |
+| Una skill no aparece tras instalarla | El digest no coincide o el nombre cambió | Vuelve a descargarla desde el índice y sustituye la copia |
+| El MCP responde 401 | Key revocada o mal copiada | Crea otra en `/me/api-keys` y reconecta |
+| Las herramientas nuevas no salen | El MCP se conectó antes de la actualización del sitio | Reconecta el MCP |
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Saber qué herramientas trae el MCP | [El MCP de la documentación](mcp.mdx) |
+| Publicar el contenido de un proyecto | [Dar de alta un repositorio](repositorios.mdx) |
