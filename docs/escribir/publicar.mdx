@@ -1,0 +1,59 @@
+---
+title: Publicar y comprobar
+description: Cómo se sube un cambio, qué valida la plataforma antes de publicarlo y qué hacer con cada problema que reporta
+order: 3
+updated: 2026-12-07
+---
+
+Publicar es subir el cambio al repositorio. La plataforma se encarga del resto: valida, publica lo que pasa y reporta lo que no. Hay dos caminos para subirlo y ninguno necesita clonar el repositorio en un servidor.
+
+## Los dos caminos
+
+| Camino | Cuándo |
+| --- | --- |
+| `commit_files` del MCP | El agente lee los ficheros con `list_files` y `read_files` y publica todos los cambios en un commit, con la validación de la plataforma antes de subirlo |
+| `git push` desde una copia local | Cuando se trabaja con un editor y el catálogo de esquemas, o cuando el cambio es grande |
+
+Por `git push`, la plataforma lo recoge en la siguiente sincronización, cada pocos minutos. Si hace falta antes, `sync` en el MCP fuerza la sincronización y devuelve el commit que ha quedado.
+
+## Qué valida la plataforma
+
+- **Declaraciones:** `doc.config.yaml`, `menu.yaml` y cada tipo del catálogo. Sus claves, sus tipos y los nombres que referencian.
+- **Cabeceras:** los campos de cada página, que estén declarados y que el título y el icono no contradigan al menú.
+- **Enlaces:** cada enlace relativo, cada `catalog:`, cada imagen y cada `Diagram` apuntan a algo que existe.
+- **Cuerpo:** nada de `#`, ni `import`, ni expresiones, ni componentes fuera de su bloque.
+- **Ids y rutas:** que una ficha, una página o una entrada del menú no nombren nada inexistente.
+
+## Dónde se ve el resultado
+
+- En la portada del repositorio, para los administradores: el estado de la última sincronización y la lista de problemas, con fichero, línea y mensaje.
+- En cada página afectada, arriba, para los administradores. El resto de lectores solo ve la página.
+- En el MCP, `repositories` y `my_repositories` dicen cómo fue la última sincronización.
+
+Una página con problemas no desaparece del sitio: se publica con lo que sí es válido, con su título tomado del nombre del fichero si la cabecera no se puede leer.
+
+## Los reportes más frecuentes
+
+| Síntoma o mensaje | Causa | Qué hacer |
+| --- | --- | --- |
+| «Esta página no está en menu.yaml: sale en «Otros»» | Falta la entrada, o la carpeta no la trae | Añade la entrada de la carpeta o de la página |
+| «La cabecera no admite `…`» | El campo no está declarado en `doc.config.yaml` | Decláralo antes de usarlo, o quítalo |
+| «title: la cabecera dice «…», pero manda menu.yaml («…»)» | El menú y la cabecera no coinciden | Deja en la cabecera el mismo texto que en el menú |
+| «Los diagramas van en diagrams/…» | Un bloque de código con lenguaje `diagram` | Mueve el diagrama a su JSON y muestra `Diagram` |
+| «El componente va en su propio bloque» | El componente está dentro de un párrafo | Sepáralo con una línea en blanco antes y después |
+| «Las fichas no admiten expresiones entre llaves» | Un `{` en el texto | Ponlo entre comillas invertidas |
+| «Enlace roto: ….mdx no es ninguna ficha» | La página no existe o el nombre cambió | Corrige la ruta, o crea la página |
+| «`sections.N.pages.M`: … no es ninguna página ni carpeta» | El menú nombra una ruta que no existe | Corrige la ruta; la entrada se descarta mientras tanto |
+| Un YAML que no se aplica | Una declaración rota: se mantiene la última válida | Corrige el fichero y vuelve a sincronizar |
+
+## Comprobar antes de publicar
+
+Un agente con las skills instaladas puede revisar el repositorio sin tocar nada: la skill `colofon-check` recorre cabeceras, enlaces, ids, menú, diagramas y estilos y enumera lo que la plataforma reportaría en la siguiente sincronización. Es la forma barata de evitar un viaje de ida y vuelta.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Instalar las skills y el MCP en un agente | [Configurar un agente](../usar/agente.mdx) |
+| Repasar las reglas de una página | [Escribir una página](paginas.mdx) |
+| Ver la estructura del repositorio | [Estructura del repositorio](estructura.mdx) |
