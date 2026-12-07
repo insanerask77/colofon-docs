@@ -1,0 +1,54 @@
+---
+title: NetCup
+description: La máquina de las aplicaciones: correo, contraseñas, notas, redes sociales y la puerta de la red privada
+order: 2
+updated: 2026-12-07
+---
+
+**NetCup** es la máquina con más servicios y la que más memoria usa. Aquí viven las aplicaciones de uso diario (contraseñas, correo, notas, redes sociales programadas) y `headscale-easy`, el servidor de control de la red privada.
+
+| | |
+| --- | --- |
+| Nombre del host | `netcupserver` |
+| Sistema | Debian GNU/Linux 13 (trixie), kernel 6.12.107+deb13-amd64 |
+| CPU | 4 vCPU AMD EPYC-Genoa |
+| Memoria | 7,8 GiB, con 2,6 GiB disponibles y 700 MiB de swap en uso |
+| Disco | 251 GB, 73 GB usados, **169 GB libres (30%)** |
+| Red | 89.58.25.238 · Tailscale 100.126.171.27 |
+| Paquetes actualizables | no comprobado |
+
+<Diagram id="despliegue-netcup" />
+
+## Contenedores
+
+| Pila | Carpeta | Contenedores | Puertos publicados |
+| --- | --- | --- | --- |
+| postiz-app | `/opt/postiz-app` | `postiz`, `postgres:17-alpine`, `redis:7.2` y el bloque Temporal: `temporal` 1.28.1, `temporal-ui` 2.34.0, `temporal-postgresql` 16, `temporal-elasticsearch` 7.17.27, admin-tools | 4007; Temporal en 127.0.0.1:7233 y 127.0.0.1:8080 |
+| tabernetes | `/opt/tabernetes` | `tabernetes-site:latest`, `registry:2`, watchtower | 8977 |
+| skill-web | `/home/rafa/skill-web` | `skill-1o1-web:latest` | 8085 |
+| privacy-madolell | `/opt/privacy-madolell` | `nginx:1.27-alpine` | 8099 |
+| aliasvault | `/opt/aliasvault` | `aliasvault:latest` | 9480, 9443, 25 y 587 |
+| headscale-easy | `/opt/headscale-easy` | `headscale-easy:2.0.2` | 8086, 8443 y 3478/udp |
+| vaultwarden | `/opt/vaultwarden` | `vaultwarden/server:latest` | 8003 |
+| it-tools | `/opt/itools` | `it-tools:latest` | 3030 |
+| karakeep-app | `/opt/karakeep-app` | `karakeep:release`, `meilisearch:v1.41.0`, `karakeep-chrome:release` | 3000 |
+| tugtainer-agent | `/opt/tugtainer-agent` | `tugtainer-agent:1`, `socket-proxy` | 9413 |
+| beszel | `/opt/beszel` | `beszel-agent` | ninguno |
+
+## El bloque de Temporal
+
+`postiz` arrastra cinco contenedores de Temporal, entre ellos un Elasticsearch 7.17. Es la parte que más memoria y CPU consume de toda la máquina, y solo sirve para la cola de publicación de postiz. Si algún día falta memoria, es lo primero que conviene revisar: no hay otros servicios colgando de él.
+
+## Lo que conviene vigilar
+
+- **Memoria**: 5,2 de 7,8 GiB en uso con 27 contenedores. Hay margen, pero no para añadir otro Elasticsearch.
+- **Puertos de correo abiertos**: AliasVault publica el 25 y el 587. No se ha comprobado si hay un relay delante ni qué acepta.
+- **`headscale-easy`**: publica el 3478/udp de STUN y el 8443. Es la pieza de la que puede depender la red privada; no se ha verificado qué máquinas tienen su clave registrada ahí.
+- **Actualizaciones**: no se ha mirado si Debian tiene paquetes pendientes.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver qué dominio llega a cada puerto de esta máquina | [El proxy y los dominios](proxy.mdx) |
+| Ver las otras máquinas | [Infraestructura](index.mdx) |
