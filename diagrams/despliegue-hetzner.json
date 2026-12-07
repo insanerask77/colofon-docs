@@ -1,38 +1,169 @@
 {
   "title": "Qué corre en Hetzner Main",
   "desc": "Ocho pilas de contenedores en una máquina de 2 vCPU y 1,9 GiB de RAM: el proxy, n8n, colofon, Nexterm, la autenticación, el registro, el portafolio y las herramientas de operación. Todo lo publicado entra por NPM en el puerto 443.",
-  "width": 820,
+  "width": 844,
   "height": 360,
   "zones": [
-    { "id": "borde", "x": 16, "y": 16, "w": 160, "h": 328, "label": "BORDE" },
-    { "id": "host", "x": 192, "y": 16, "w": 612, "h": 328, "label": "HETZNER MAIN · UBUNTU 22.04 · 95.217.210.147" }
+    {
+      "id": "borde",
+      "x": 16,
+      "y": 16,
+      "w": 184,
+      "h": 328,
+      "label": "BORDE"
+    },
+    {
+      "id": "host",
+      "x": 216,
+      "y": 16,
+      "w": 612,
+      "h": 328,
+      "label": "HETZNER MAIN · UBUNTU 22.04 · 95.217.210.147"
+    }
   ],
   "nodes": [
-    { "id": "internet", "name": "Internet", "kind": "input", "shape": "pill",
-      "x": 40, "y": 40, "w": 112, "h": 56, "zone": "borde" },
-    { "id": "npm", "name": "NPM", "tag": "Proxy", "kind": "focal",
-      "sub": ["nginx-proxy-manager", "2.17.1"],
-      "x": 40, "y": 136, "w": 112, "h": 104, "zone": "borde" },
-    { "id": "n8n", "name": "n8n", "tag": "Compose", "sub": "n8n:stable · postgres:16 · redis:6 · :5678",
-      "x": 216, "y": 36, "w": 272, "h": 56, "zone": "host" },
-    { "id": "colofon", "name": "colofon", "tag": "Compose", "sub": "5 contenedores · postgres:17 · :4444",
-      "x": 216, "y": 108, "w": 272, "h": 56, "zone": "host" },
-    { "id": "nexterm", "name": "Nexterm", "tag": "Compose", "sub": "nexterm/aio:latest · :6989",
-      "x": 216, "y": 180, "w": 272, "h": 56, "zone": "host" },
-    { "id": "auth", "name": "Autenticación", "tag": "Compose", "sub": "oauth2-proxy · pocket-id 2.8.0 · :4180",
-      "x": 216, "y": 252, "w": 272, "h": 56, "zone": "host" },
-    { "id": "zot", "name": "Registro de imágenes", "tag": "Compose", "sub": "zot · :5000",
-      "x": 500, "y": 36, "w": 280, "h": 56, "zone": "host" },
-    { "id": "portafolio", "name": "Portafolio", "tag": "Suelto", "sub": "portafolio-2026:agent · :8443",
-      "x": 500, "y": 108, "w": 280, "h": 56, "zone": "host" },
-    { "id": "operacion", "name": "Operación", "tag": "Compose", "sub": "tugtainer:1 · beszel-agent · portainer agent",
-      "x": 500, "y": 180, "w": 280, "h": 56, "zone": "host" }
+    {
+      "id": "internet",
+      "name": "Internet",
+      "kind": "input",
+      "shape": "pill",
+      "x": 40,
+      "y": 40,
+      "w": 136,
+      "h": 56,
+      "zone": "borde"
+    },
+    {
+      "id": "npm",
+      "name": "NPM",
+      "tag": "Proxy",
+      "kind": "focal",
+      "sub": [
+        "nginx-proxy-manager",
+        "2.17.1"
+      ],
+      "x": 40,
+      "y": 136,
+      "w": 136,
+      "h": 104,
+      "zone": "borde"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "tag": "Compose",
+      "sub": "n8n:stable · postgres:16 · redis:6 · :5678",
+      "x": 240,
+      "y": 36,
+      "w": 272,
+      "h": 56,
+      "zone": "host"
+    },
+    {
+      "id": "colofon",
+      "name": "colofon",
+      "tag": "Compose",
+      "sub": "5 contenedores · postgres:17 · :4444",
+      "x": 240,
+      "y": 108,
+      "w": 272,
+      "h": 56,
+      "zone": "host"
+    },
+    {
+      "id": "nexterm",
+      "name": "Nexterm",
+      "tag": "Compose",
+      "sub": "nexterm/aio:latest · :6989",
+      "x": 240,
+      "y": 180,
+      "w": 272,
+      "h": 56,
+      "zone": "host"
+    },
+    {
+      "id": "auth",
+      "name": "Autenticación",
+      "tag": "Compose",
+      "sub": "oauth2-proxy · pocket-id 2.8.0 · :4180",
+      "x": 240,
+      "y": 252,
+      "w": 272,
+      "h": 56,
+      "zone": "host"
+    },
+    {
+      "id": "zot",
+      "name": "Registro de imágenes",
+      "tag": "Compose",
+      "sub": "zot · :5000",
+      "x": 524,
+      "y": 36,
+      "w": 280,
+      "h": 56,
+      "zone": "host"
+    },
+    {
+      "id": "portafolio",
+      "name": "Portafolio",
+      "tag": "Suelto",
+      "sub": "portafolio-2026:agent · :8443",
+      "x": 524,
+      "y": 108,
+      "w": 280,
+      "h": 56,
+      "zone": "host"
+    },
+    {
+      "id": "operacion",
+      "name": "Operación",
+      "tag": "Compose",
+      "sub": "tugtainer:1 · beszel-agent · portainer agent",
+      "x": 524,
+      "y": 180,
+      "w": 280,
+      "h": 56,
+      "zone": "host"
+    }
   ],
   "edges": [
-    { "from": "internet", "to": "npm",
-      "points": [[96, 96], [96, 136]], "label": "HTTPS:443", "at": [100, 120], "anchor": "start" },
-    { "from": "npm", "to": "host", "kind": "accent",
-      "points": [[152, 188], [192, 188]] }
+    {
+      "from": "internet",
+      "to": "npm",
+      "points": [
+        [
+          108,
+          96
+        ],
+        [
+          108,
+          136
+        ]
+      ],
+      "label": "HTTPS:443",
+      "at": [
+        120,
+        120
+      ],
+      "anchor": "start"
+    },
+    {
+      "from": "npm",
+      "kind": "accent",
+      "points": [
+        [
+          176,
+          188
+        ],
+        [
+          216,
+          188
+        ]
+      ],
+      "toZone": "host"
+    }
   ],
-  "edgeNames": { "accent": "Todo lo publicado" }
+  "edgeNames": {
+    "accent": "Todo lo publicado"
+  }
 }
