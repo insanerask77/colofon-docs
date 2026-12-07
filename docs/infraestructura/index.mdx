@@ -1,0 +1,56 @@
+---
+title: Infraestructura
+description: Las cinco máquinas, la red privada que las une y el proxy que publica los dominios
+updated: 2026-12-07
+open_questions:
+  - ¿Qué corre en limpiesur? Su host key no está aceptada en Nexterm, así que no se ha podido leer nada.
+  - Los hosts que apuntan a un puerto donde ya no escucha nada (devops, vc, changes, fotos, notion, odoo, docker-net, chatbotx) ¿son restos que conviene borrar de NPM?
+---
+
+Cinco máquinas: cuatro alquiladas y una en casa. Todas se ven entre sí por una red privada de Tailscale y todas las que publican algo lo hacen a través del mismo proxy, **Nginx Proxy Manager**, que corre en Hetzner Main.
+
+Esta sección está leída del sistema, no copiada de una nota: cada dato sale de un comando ejecutado el **7 de diciembre de 2026** por SSH con Nexterm, o de la API de NPM.
+
+## Las cinco máquinas
+
+| Máquina | IP pública | Tailscale | Hardware | Qué hace |
+| --- | --- | --- | --- | --- |
+| [Hetzner Main](hetzner.mdx) | 95.217.210.147 | 100.84.1.41 | 2 vCPU · 1,9 GiB · 38 GB al 82% | El borde: proxy, n8n, colofon, Nexterm y la autenticación |
+| [NetCup](netcup.mdx) | 89.58.25.238 | 100.126.171.27 | 4 vCPU · 7,8 GiB · 251 GB al 30% | Aplicaciones personales y de trabajo |
+| [EasyPanel](easypanel.mdx) | 65.21.247.97 | 100.127.158.6 | 3 vCPU · 3,7 GiB · 75 GB al 54% | Panel, el despliegue propio de Nod y pruebas |
+| [orangepi](orangepi.mdx) | ninguna | 100.72.65.82 | 4 núcleos · 3,8 GiB · 57 GB al 36% | Salida a internet de la red de casa y métricas |
+| [limpiesur](limpiesur.mdx) | 66.97.37.40 | sin leer | sin leer | Sin leer: la conexión rechaza la host key |
+
+<Diagram id="mapa-infraestructura" />
+
+## Una sola entrada pública
+
+Ningún servicio se publica directamente desde su máquina. El puerto 443 de Hetzner Main lo ocupa NPM, que termina el TLS y reenvía a:
+
+- un puerto de `localhost`, cuando el servicio vive en la misma máquina (n8n, colofon, Nexterm, Pocket ID);
+- la IP Tailscale de otra máquina y un puerto, cuando vive fuera (NetCup y EasyPanel).
+
+Eso tiene una consecuencia práctica: **si Tailscale se cae en una máquina, sus dominios dejan de responder** aunque el servicio siga vivo. Está todo en [el proxy y los dominios](proxy.mdx).
+
+## Una sola red privada
+
+Las cinco entradas tienen Tailscale instalado y una IP `100.x`. Es lo que permite que NPM alcance servicios de NetCup y EasyPanel sin abrir puertos en el cortafuegos de esas máquinas, y lo que usa este mismo agente para entrar por SSH a través de Nexterm.
+
+`headscale-easy`, en NetCup, es un servidor de control compatible con Tailscale en el puerto 8086. No se ha comprobado si las cinco máquinas dependen de él o de la red coordinada de Tailscale.
+
+## Qué está sano y qué conviene mirar
+
+- **Hetzner Main va justo de disco**: 6,5 GB libres de 38 GB, y 43 paquetes con actualización pendiente.
+- **EasyPanel no tiene swap** y usa 2,8 de 3,7 GiB: tiene el margen más estrecho de las tres máquinas virtuales.
+- **NetCup es la que más RAM gasta** (5,2 de 7,8 GiB), en parte por el bloque de Temporal que arrastra postiz.
+- **NPM sirve 33 dominios y 123 certificados**, de los que 37 están caducados y no los usa ningún host.
+- **orangepi es la única sin IP pública** y no publica dominios propios: solo hace de salida a internet para la red de casa.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver qué contenedores corren en cada máquina | [Hetzner Main](hetzner.mdx), [NetCup](netcup.mdx) y [EasyPanel](easypanel.mdx) |
+| Saber qué dominio apunta a qué servicio | [El proxy y los dominios](proxy.mdx) |
+| Entender la máquina de casa | [orangepi](orangepi.mdx) |
+| Saber qué falta por documentar | [limpiesur](limpiesur.mdx) |
