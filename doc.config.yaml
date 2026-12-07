@@ -1,0 +1,13 @@
+# Configuración del sitio: el menú está en menu.yaml, las páginas en docs/,
+# el catálogo en catalog/ y los diagramas en diagrams/. Las claves son del
+# contrato; los valores, los ids de tipo y los nombres de campo son del sitio.
+name: Documentación de colofon
+description: Qué es este sitio, cómo se lee con un agente y cómo se escribe y publica su documentación
+contract: "2"
+
+header:
+  open_questions:
+    type: list
+    of: { type: text }
+    optional: true
+    description: Preguntas aún sin respuesta; una ronda de preguntas las cierra

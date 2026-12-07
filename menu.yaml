@@ -1,0 +1,16 @@
+sections:
+  - title: El sitio
+    icon: book-open
+    description: Qué es colofon, qué documenta este sitio y cómo se lee
+    pages:
+      - { path: sitio, icon: book-open }
+  - title: Usar el sitio
+    icon: compass
+    description: Leerlo con un agente y dar de alta la documentación de un proyecto
+    pages:
+      - { path: usar, icon: compass }
+  - title: Escribir la documentación
+    icon: pen-line
+    description: La estructura del repositorio, cómo se escribe una página y cómo se publica
+    pages:
+      - { path: escribir, icon: pen-line }

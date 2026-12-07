@@ -1,0 +1,5 @@
+# Ficheros del sistema y del editor: no forman parte del contenido
+.DS_Store
+Thumbs.db
+*.swp
+*.log
