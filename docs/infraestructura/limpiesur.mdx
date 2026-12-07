@@ -1,0 +1,49 @@
+---
+title: limpiesur
+description: La quinta entrada de Nexterm, que no se ha podido leer: solo se sabe su IP y su puerto SSH
+order: 5
+updated: 2026-12-07
+open_questions:
+  - ¿Qué sistema y qué servicios corren en limpiesur?
+  - ¿Para qué se usa esta máquina y quién la administra?
+  - ¿Su IP Tailscale es fija o cambia con el tiempo?
+---
+
+**limpiesur** existe y Nexterm la da por levantada, pero no se ha podido entrar: al conectar por SSH, Nexterm rechaza la host key porque no está aceptada. Hasta que alguien la abra una vez en la interfaz y confirme la huella, esta página es solo lo que se ve desde fuera.
+
+## Lo que sí se sabe
+
+| | |
+| --- | --- |
+| Nombre en Nexterm | `limpiesur` |
+| IP | 66.97.37.40 |
+| Puerto SSH | 5475 |
+| Estado en Nexterm | en línea |
+| Carpeta | Limpiesur |
+| Identidad asociada | la cuarta de la cuenta |
+
+## Por qué no se ha leído
+
+```
+The host key of 66.97.37.40:5475 is not trusted.
+Open the server once in Nexterm to trust it.
+```
+
+Nexterm pide que una persona abra la conexión una vez y acepte la huella `SHA256:QgdNq5fsbIZ7KGaCeiNOWfOmESDQVD4EexjuUy9gtas`. Es una medida de seguridad correcta: sin eso, cualquier máquina podría hacerse pasar por ella. No se ha saltado esa comprobación.
+
+## Qué hará falta para completarla
+
+1. Abrir `limpiesur` una vez en Nexterm y aceptar la huella.
+2. Volver a lanzar la misma lectura que en las otras cuatro: sistema, CPU, memoria, disco, contenedores y servicios.
+3. Añadir aquí su fila a la tabla de [Infraestructura](index.mdx), con su IP Tailscale y su papel.
+
+<Callout type="warning" title="Lo que no se puede afirmar">
+Ni el sistema operativo, ni el hardware, ni qué servicios corre. Cualquier dato que se escriba antes de leerla sería una suposición.
+</Callout>
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver las máquinas que sí están documentadas | [Infraestructura](index.mdx) |
+| Entender por qué se usa Nexterm y no SSH directo | [Hetzner Main](hetzner.mdx) |
