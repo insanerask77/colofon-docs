@@ -1,0 +1,97 @@
+---
+title: Escribir una página
+description: La cabecera, el cuerpo en MDX sin código, los tres componentes y las trampas que la plataforma reporta con más frecuencia
+order: 2
+updated: 2026-12-07
+open_questions:
+  - ¿Qué páginas de referencia deberían vivir en el catálogo como datos (por ejemplo, las herramientas del MCP) en vez de en una tabla escrita a mano?
+---
+
+Una página es un fichero `.mdx` bajo `docs/`. Su ruta es su URL, su carpeta es su sección y lo primero que lleva es la cabecera. Después, Markdown normal con tres componentes y nada más: la plataforma no ejecuta código.
+
+## La cabecera
+
+```yaml
+---
+title: Escribir una página
+description: Qué lleva una página y qué reporta la plataforma cuando algo no encaja
+order: 2
+updated: 2026-12-07
+open_questions:
+  - ¿Qué páginas de referencia deberían vivir en el catálogo?
+---
+```
+
+| Campo | Obligatorio | Qué es |
+| --- | --- | --- |
+| `title` | Sí | El título, en la barra lateral, en la cabecera y en las tarjetas |
+| `description` | Sí | Una frase sobre lo que el lector aprende o puede hacer |
+| `order` | En toda página que no sea un `index.mdx` | Su lugar dentro de la carpeta |
+| `updated` | No, pero conviene | La fecha en que se comprobó el contenido, `AAAA-MM-DD`. A los seis meses sale «Revisar» |
+| `open_questions` | No | Preguntas sin respuesta, una por elemento. El campo lo declara `doc.config.yaml` |
+
+`icon` no va en la cabecera: el icono de una página se pone en `menu.yaml`, que manda sobre la cabecera.
+
+## El cuerpo
+
+1. **La respuesta primero.** Lo que el lector viene a buscar, en la primera pantalla: el dato, el ejemplo que puede copiar o los pasos.
+2. **Después, el detalle**: por qué es así, las opciones y las reglas que una tabla no recoge.
+3. **Lo que se ve, no lo que se describe**: la tabla del catálogo, el diagrama o el ejemplo real, donde el texto lo necesita.
+4. **Cuando falla**: qué se rompe, cómo se nota, qué hacer y qué sigue funcionando mientras.
+5. **A dónde ir después**: en la portada de una sección, una tabla «¿Dónde encuentro…?» con una fila por pregunta.
+
+Un procedimiento va como lista numerada, un paso por línea, en su propia página: así lo siguen igual una persona y un agente.
+
+## MDX sin código
+
+La plataforma lee el texto como MDX, pero no lo ejecuta. Lo que no entiende lo reporta y pinta el resto.
+
+| Escrito así | Qué pasa | Cómo escribirlo |
+| --- | --- | --- |
+| Un `<` seguido de letra en el texto | Se lee como el inicio de un componente | Entre comillas invertidas: `<Diagram>` |
+| Un `{` en el texto | Se lee como una expresión y se reporta | Entre comillas invertidas o en un bloque de código |
+| Un título de nivel uno (`#`) | Se reporta: el título va en la cabecera | Usa `##` y `###` |
+| Un `import` o un `export` | Se reporta | No hay código que importar |
+| Un bloque de código con lenguaje `diagram` | Se reporta | Los diagramas van en `diagrams/` y se muestran con `Diagram` |
+| Un emoji en un `##` | El ancla del título se rompe | Fuera del título |
+
+La regla práctica: todo lo que lleve `<` o `{` va dentro de comillas invertidas o de un bloque de código, siempre.
+
+## Los tres componentes
+
+Van en su propio bloque, con una línea en blanco antes y después, y sus atributos entre comillas dobles.
+
+| Componente | Qué dibuja | Atributos |
+| --- | --- | --- |
+| `Callout` | Un aviso destacado alrededor de Markdown | `type` (`note`, `info`, `tip`, `important`, `warning`, `caution`, `danger`) y `title`, los dos opcionales |
+| `Entities` | La tabla de todas las fichas válidas de un tipo del catálogo, reconstruida en cada lectura | `type`, obligatorio, y `columns` y `group`, opcionales |
+| `Diagram` | Un diagrama de `diagrams/` | `id`, obligatorio |
+
+Un aviso de una línea se escribe como cita con `[!WARNING]`, `[!NOTE]` o uno de los otros tipos, con menos marcado. Y un aviso por apartado como mucho: si una página lleva tres, uno de ellos merece su propio apartado.
+
+## Enlaces
+
+| A dónde | Cómo |
+| --- | --- |
+| Otra página | Su ruta relativa con `.mdx`: `[El lector](../sitio/lector.mdx)` |
+| La portada de una sección | Su `index.mdx` |
+| Una ficha del catálogo | `catalog:<tipo>/<id>` |
+| Un sitio externo | La dirección completa con `https://` |
+| Una imagen | Su ruta relativa, dentro de `docs/`, normalmente en un `img/` junto a la página |
+
+Un enlace a una página que no existe se muestra como texto plano y se reporta con su línea. Por eso, al renombrar una página, hay que actualizar a la vez los enlaces, las entradas del menú y los campos `page` de las fichas que la citan.
+
+## El menú
+
+Una página dentro de una carpeta que el menú ya muestra no necesita nada: la entrada de la carpeta la trae, ordenada por su `order`. Una carpeta nueva sí necesita su entrada en `menu.yaml`, o sus páginas caen en «Otros».
+
+## Lo que no se inventa
+
+Todo dato de una página sale de una fuente: lo que dice el sistema que documenta, otra página o el propio propietario. Lo que no se puede cerrar no se escribe como si fuera cierto: va a `open_questions` y se resuelve después con una ronda de preguntas.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver el árbol de ficheros y dónde va cada cosa | [Estructura del repositorio](estructura.mdx) |
+| Publicar el cambio y leer los reportes | [Publicar y comprobar](publicar.mdx) |
