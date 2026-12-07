@@ -1,0 +1,52 @@
+---
+title: Qué es este sitio
+description: Qué es colofon, cómo convierte un repositorio git en un sitio de documentación y cómo está desplegada esta instancia
+order: 1
+updated: 2026-12-07
+open_questions:
+  - ¿Quién más va a escribir en este sitio y con qué papel (editor o administrador)?
+---
+
+Colofon es una plataforma de documentación: el contenido vive en un repositorio git y la plataforma lo clona, lo valida y lo sirve como sitio web. No hay build ni servidor de aplicaciones en el repositorio; el repositorio es solo contenido.
+
+Este sitio, https://colofon.madolell.com, es una instancia propia de esa plataforma y su repositorio de contenido es `insanerask77/colofon-docs`.
+
+## Qué hace la plataforma con el repositorio
+
+1. **Clona** el repositorio desde su remoto, entero o solo una carpeta si se registra con una carpeta de contenido.
+2. **Lee las declaraciones** primero: `doc.config.yaml`, `menu.yaml` y cada tipo del catálogo. Dicen qué puede contener el resto.
+3. **Valida el contenido** fichero a fichero: páginas, fichas, diagramas, estilos y skills.
+4. **Publica** lo que pasa la validación y deja el resto como estaba, con el problema reportado en el repositorio y en la página afectada.
+
+Esa separación explica dos comportamientos que conviene tener presentes:
+
+- Un error en una página no tumba el sitio: esa página se publica a medias o no se publica, y las demás siguen igual.
+- Un error en una declaración no publica una versión rota: la plataforma sigue sirviendo la última versión válida de todas las declaraciones.
+
+## Qué ve el lector
+
+La barra lateral sale de `menu.yaml`, la portada de `docs/index.mdx` y el resto de páginas de `docs/`, con su URL tomada del nombre del fichero. Además del HTML, cada página tiene su texto en Markdown y el sitio publica un índice para agentes en `/llms.txt`.
+
+## Cómo está desplegada esta instancia
+
+| | |
+| --- | --- |
+| Servidor | Un servidor Hetzner del propietario, con Docker Compose |
+| Entrada | HTTPS a través de Nginx Proxy Manager, con certificado de Let's Encrypt |
+| Datos | PostgreSQL, en un volumen propio de Compose |
+| Acceso | Cuenta de administrador con correo y contraseña; la contraseña no vive en este repositorio |
+
+Esta parte no se documenta aquí con detalle porque cambia con el servidor, no con el contenido: lo que hay en este repositorio es solo la documentación.
+
+## Lo que este sitio no hace
+
+- No ejecuta código de las páginas: las páginas son Markdown y tres componentes de la plataforma.
+- No guarda secretos: ni contraseñas, ni claves, ni tokens. Si una página necesita decir dónde vive una credencial, dice dónde está y con qué cuenta, nunca su valor.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Saber cómo se lee una página y qué añade el lector | [Cómo se lee una página](lector.mdx) |
+| Conectar un agente para leer o escribir aquí | [Configurar un agente](../usar/agente.mdx) |
+| Entender los ficheros del repositorio | [Estructura del repositorio](../escribir/estructura.mdx) |
