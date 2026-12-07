@@ -1,0 +1,55 @@
+---
+title: Hetzner Main
+description: La máquina del borde, con el proxy, n8n, colofon, Nexterm y la autenticación
+order: 1
+updated: 2026-12-07
+---
+
+**Hetzner Main** es la máquina que sostiene todo lo demás: aquí vive el proxy que publica los dominios, aquí corre n8n y aquí está desplegado colofon. Es también la más pequeña de las tres virtuales y la que va más justa de disco.
+
+| | |
+| --- | --- |
+| Nombre del host | `docker-ce-ubuntu-2gb-hel1-1` |
+| Sistema | Ubuntu 22.04.5 LTS, kernel 6.18.0-061800-generic |
+| CPU | 2 vCPU AMD EPYC-Rome |
+| Memoria | 1,9 GiB, con 463 MiB disponibles y 1 GiB de swap en uso |
+| Disco | 38 GB, 30 GB usados, **6,5 GB libres (82%)** |
+| Red | 95.217.210.147 · Tailscale 100.84.1.41 |
+| Encendida desde | 22 días |
+| Paquetes actualizables | 43 |
+
+<Diagram id="despliegue-hetzner" />
+
+## Contenedores
+
+| Pila | Carpeta | Contenedores | Puertos publicados |
+| --- | --- | --- | --- |
+| proxy | `/home/chat/proxy` | `proxy-app-1` (nginx-proxy-manager 2.17.1), `proxy-db-1` (MariaDB aria) | 80, 443, 81 |
+| n8n-corpo | `/home/chat/n8n-corpo` | `n8n` (stable), `postgres:16`, `redis:6-alpine` | 5678 |
+| colofon | `/home/chat/colofon` | gateway, frontend, backend, `postgres:17`, mcp-runner | 4444 |
+| nextterm | `/home/chat/nextterm` | `nexterm/aio:latest` | 6989 |
+| oauth-proxy | `/home/chat/oauth-proxy` | `oauth2-proxy` | 4180 |
+| pocketid | `/home/chat/pocketid` | `pocket-id:v2.8.0` | 1411 |
+| zot | `/home/chat/zot` | registro OCI `zot` | 5000 |
+| tugtainer | `/home/chat/tugtainer` | `tugtainer:1`, `socket-proxy` | 9412 |
+| sueltos | — | `portafolio-2026:agent`, `beszel-agent`, `portainer_edge_agent` | 8443 |
+
+Los cinco contenedores de colofon son un compose propio con volúmenes separados para base de datos, contenido, hosted y MCP. El gateway escucha en el 4444 y habla con frontend, backend y mcp-runner por la red interna.
+
+## Servicios del sistema
+
+Docker, fail2ban con su panel en el 9999, `tailscaled`, el agente de Wazuh, el agente de QEMU y el livepatch de Canonical. No hay nginx del sistema: todo el tráfico web pasa por contenedores.
+
+## Lo que conviene vigilar
+
+- **Disco**: con 6,5 GB libres, una imagen nueva o un log que crezca pueden llenarlo. Los volúmenes de Docker y el registro `zot` son los primeros candidatos a crecer.
+- **Memoria**: 1,9 GiB para 21 contenedores. La mitad del margen se cubre con swap, lo que se nota en cuanto varias pilas trabajan a la vez.
+- **Actualizaciones**: 43 paquetes pendientes. Ninguno se ha aplicado en esta revisión.
+- **Kernel**: la serie 6.18 no es la que trae Ubuntu 22.04 de fábrica; se ha instalado aparte. No se ha comprobado el origen.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver qué dominio llega a cada puerto de esta máquina | [El proxy y los dominios](proxy.mdx) |
+| Ver las otras máquinas | [Infraestructura](index.mdx) |
