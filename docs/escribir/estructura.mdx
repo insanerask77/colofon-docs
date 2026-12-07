@@ -1,8 +1,67 @@
 ---
 title: Estructura del repositorio
-description: El árbol de ficheros del repositorio de contenido, qué es una declaración y qué es contenido, y cuáles son los nombres que no se cambian
+description: Qué ficheros forman el repositorio de contenido, cuáles son declaraciones y cuáles contenido, y qué nombres no se cambian nunca
 order: 1
 updated: 2026-12-07
 ---
 
-En preparación.
+El repositorio guarda solo contenido y dos declaraciones. No hay build ni código que ejecutar: la plataforma lee los ficheros y publica lo que valida.
+
+| Ruta | Qué es |
+| --- | --- |
+| `doc.config.yaml` | El sitio: nombre, versión del contrato y campos de cabecera |
+| `menu.yaml` | La barra lateral: grupos y entradas |
+| `docs/index.mdx` | La portada |
+| `docs/<sección>/` | Una sección: su `index.mdx` y sus páginas |
+| `catalog/` | Opcional: tipos y fichas |
+| `diagrams/` | Opcional: diagramas en JSON |
+| `styles/` | Opcional: CSS propio por módulo |
+| `skills/` | Opcional: skills que el sitio sirve a otros agentes |
+| `AGENTS.md` | Instrucciones para el agente que escribe; la plataforma no lo lee |
+| `README.md` | Para quien llega al repositorio |
+
+## Declaración o contenido
+
+| Tipo | Qué hace | Si se rompe |
+| --- | --- | --- |
+| Declaración | Dice qué admite el resto: las dos de arriba y cada tipo del catálogo | La plataforma sigue sirviendo la última versión válida de todas ellas |
+| Contenido | Se valida fichero a fichero: páginas, fichas, diagramas, estilos y skills | Ese fichero se reporta y los demás se publican igual |
+
+Por eso un menú roto no deja el sitio sin barra lateral, pero tampoco aplica el cambio que acabas de escribir, y el aviso solo aparece en la portada del repositorio.
+
+## Qué guarda cada fichero
+
+- **`doc.config.yaml`**: el nombre del sitio, una descripción, la versión del contrato entre comillas y la lista de campos extra que admiten las cabeceras.
+- **`menu.yaml`**: los grupos, cada uno con su título, su icono y sus entradas. Una entrada es una ruta o un objeto con ruta, título e icono.
+- **Páginas**: cada `.mdx` bajo `docs/`. Su ruta es su URL y cada carpeta es una sección con su propio `index.mdx`.
+- **Catálogo**: una carpeta por tipo, con su declaración y una ficha por fichero. El nombre del fichero es el id de la ficha.
+- **Diagramas**: un JSON por diagrama, que una página muestra por su id.
+- **Estilos**: un CSS por módulo de la plataforma, aplicado sobre el suyo.
+- **Skills servidas**: una carpeta por skill, con su `SKILL.md`, para los agentes que lean el sitio.
+
+## Lo que no se publica
+
+`AGENTS.md`, `README.md`, `CLAUDE.md` y `questions.md` se quedan fuera del sitio: son para quien trabaja en el repositorio. Un enlace desde una página a uno de ellos se reporta como roto.
+
+## Nombres
+
+- Ficheros y carpetas en minúsculas, con dígitos y guiones. Como son la URL, un nombre que ya existe no se renombra sin actualizar antes los enlaces, el menú y los campos `page`.
+- `docs/catalog/` está reservada a las páginas que genera la plataforma. Una sección sobre los datos del proyecto usa otro nombre.
+- Los nombres del contrato no se traducen. Los ids, los campos y los valores sí son de cada sitio.
+
+## Dónde va cada cosa
+
+| Tienes… | Va en |
+| --- | --- |
+| Una explicación, un procedimiento o una decisión | Una página en `docs/<sección>/` |
+| Datos que se repiten con la misma forma | Una ficha en `catalog/<tipo>/` |
+| Cómo se conectan las cosas, un flujo o una comparación | Un JSON en `diagrams/` |
+| Una página o carpeta nueva que el menú debe enseñar | Una entrada en `menu.yaml` |
+| Una convención de este sitio para el agente que escribe | `AGENTS.md`, en «Este sitio» |
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Escribir una página con su cabecera y su enlace | [Escribir una página](paginas.mdx) |
+| Publicar el cambio y ver qué reporta la plataforma | [Publicar y comprobar](publicar.mdx) |
