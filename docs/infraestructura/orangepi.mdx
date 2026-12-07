@@ -1,0 +1,47 @@
+---
+title: orangepi
+description: La máquina de casa: salida a internet para la red local y métricas, sin dominios publicados
+order: 4
+updated: 2026-12-07
+---
+
+**orangepi** es la única máquina que no está alquilada: es una placa ARM en la red de casa. No tiene IP pública ni publica dominios. Su función es sacar tráfico a internet desde la red local y servir de nodo de métricas.
+
+| | |
+| --- | --- |
+| Nombre del host | `moltbot` |
+| Sistema | Ubuntu 22.04.5 LTS, kernel 6.1.31-sun50iw9 (ARM, Allwinner) |
+| CPU | 4 núcleos |
+| Memoria | 3,8 GiB, con 3,0 GiB disponibles y 1,9 GiB de swap |
+| Disco | 57 GB, 20 GB usados, **37 GB libres (36%)** |
+| Red | 192.168.18.130 en la LAN · Tailscale 100.72.65.82 |
+
+## Servicios
+
+| Qué | Cómo corre | Puerto |
+| --- | --- | --- |
+| Squid | contenedor `ubuntu/squid:5.2-22.04_beta` | 3128 |
+| Netdata | servicio del sistema | 19999 |
+| Beszel | contenedor `beszel-agent-orangepi` | ninguno |
+| tugtainer | contenedor `tugtainer-agent` más `socket-proxy` | 9413 |
+| Impresión | CUPS por snap | 631 |
+| Tráfico | `vnstat`, `chrony`, bluetooth, lirc, smartmontools | — |
+
+## Para qué sirve de verdad
+
+- **Squid** es su puerto más útil: da salida a internet a los dispositivos de la red de casa a través de esta máquina.
+- **Netdata** guarda el histórico local de CPU, memoria y red en el 19999. Es la única máquina con monitorización propia además de Beszel.
+- **LIRC y bluetooth** apuntan a que la placa también hace de mando a distancia o de puente Bluetooth. No se ha comprobado si están en uso.
+
+## Lo que conviene vigilar
+
+- **Es ARM**: casi ninguna imagen de Docker de las otras máquinas sirve aquí. Cualquier servicio nuevo hay que buscarlo con compilación para `arm64`.
+- **La swap es grande para lo que se usa** (12 MiB de 1,9 GiB), así que el disco no es el problema. La tarjeta microSD sí puede serlo: es el punto que más se degrada con el tiempo.
+- **No publica nada**: si un dominio dejara de resolver, esta máquina no es la causa.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver las otras máquinas | [Infraestructura](index.mdx) |
+| Saber qué dominios se publican y desde dónde | [El proxy y los dominios](proxy.mdx) |
