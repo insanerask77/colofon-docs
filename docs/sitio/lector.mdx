@@ -1,0 +1,58 @@
+---
+title: Cómo se lee una página
+description: La barra lateral, el índice de la página, la búsqueda, las tablas interactivas y cómo llevarse una página o una tabla en Markdown
+order: 2
+updated: 2026-12-07
+---
+
+Cada página se lee igual: la barra lateral lleva a la sección, el cuerpo da la respuesta y el índice de la derecha salta a cada apartado. Todo lo que se ve sale del repositorio de contenido; no hay nada escrito a mano en el lector.
+
+## La barra lateral
+
+Los grupos y su orden los decide `menu.yaml`, no las carpetas. Un grupo puede reunir páginas de carpetas distintas y cada página conserva su URL. La portada sale siempre como «Inicio» y no es una entrada del menú.
+
+Si una página no aparece en la barra lateral, está en un grupo llamado «Otros» al final: significa que `menu.yaml` no la muestra y hay que añadir su entrada.
+
+## El índice de la página
+
+Cada título de nivel dos del cuerpo entra en «En esta página». Los títulos llevan ancla, así que se puede enlazar un apartado concreto con `#` y su nombre. Un título de nivel uno no se usa en el cuerpo: el título de la página va en su cabecera.
+
+## Las tablas
+
+Las tablas no son imágenes: el lector las hace manejables.
+
+| Filas | Qué añade el lector |
+| --- | --- |
+| Cualquiera | Ordenar por cualquier columna, cada una según lo que contiene (fechas, números, versiones, texto) |
+| Dos o más | Buscador, filtro por columna, menú de columnas, «Copiar en Markdown», CSV y un enlace a la vista |
+| Más de 50 | Paginación |
+
+Una tabla con la primera celda de cabecera vacía se trata como tabla de propiedades y se queda tal cual. Es la que se usa para los datos de una sola cosa; para listas de cosas, una tabla normal.
+
+## El código
+
+Cada bloque de código conserva su lenguaje y lleva un botón para copiarlo. Los ejemplos de este sitio son los reales del proyecto: rutas, nombres y comandos que existen, sin credenciales.
+
+## Los avisos
+
+Un bloque de cita que empieza por `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` o `[!CAUTION]` se muestra como aviso destacado. Se usa para el único detalle que no se puede pasar por alto, no para todo.
+
+> [!NOTE]
+> Los avisos no son decoración: si una página tiene tres, probablemente uno de ellos merece su propio apartado.
+
+## Leer sin el HTML
+
+Cada página tiene su texto en Markdown en su misma dirección con `/llm.txt` al final (por ejemplo, `https://colofon.madolell.com/colofon-docs/sitio/lector/llm.txt`), con los enlaces como direcciones completas. El índice del sitio está en `/llms.txt` y el de cada repositorio, en su portada.
+
+Ese texto necesita sesión o una API key en la cabecera `x-api-key`. Los agentes lo piden así; para conectarlos hay una página aparte.
+
+## Cuando la página avisa de que está vieja
+
+La cabecera de una página guarda la fecha en que se comprobó su contenido. Pasados seis meses, el lector muestra «Revisar»: es una señal para volver a leerla contra lo que describe, no un error de la plataforma.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Conectar un agente que lea estas páginas | [Configurar un agente](../usar/agente.mdx) |
+| Añadir o mover una página del menú | [Estructura del repositorio](../escribir/estructura.mdx) |
