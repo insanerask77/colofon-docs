@@ -1,0 +1,39 @@
+{
+  "title": "Qué corre en NetCup",
+  "desc": "Nueve pilas de contenedores en Debian 13 con 4 vCPU y 7,8 GiB de RAM: las aplicaciones personales y de trabajo, y la puerta de la red privada (headscale). Todo lo publicado se sirve por la IP Tailscale de la máquina.",
+  "width": 820,
+  "height": 432,
+  "zones": [
+    { "id": "borde", "x": 16, "y": 16, "w": 160, "h": 400, "label": "BORDE" },
+    { "id": "host", "x": 192, "y": 16, "w": 612, "h": 400, "label": "NETCUP · DEBIAN 13 · 89.58.25.238" }
+  ],
+  "nodes": [
+    { "id": "npm", "name": "NPM", "tag": "En Hetzner", "kind": "focal",
+      "sub": ["100.126.171.27", "2.17.1"],
+      "x": 40, "y": 160, "w": 112, "h": 104, "zone": "borde" },
+    { "id": "postiz", "name": "postiz", "tag": "Compose", "sub": "postiz:latest · temporal 1.28.1 · :4007",
+      "x": 216, "y": 32, "w": 272, "h": 56, "zone": "host" },
+    { "id": "tabernetes", "name": "tabernetes", "tag": "Compose", "sub": "tabernetes-site:latest · :8977",
+      "x": 216, "y": 104, "w": 272, "h": 56, "zone": "host" },
+    { "id": "aliasvault", "name": "AliasVault", "tag": "Compose", "sub": "aliasvault:latest · :9480 / :9443",
+      "x": 216, "y": 176, "w": 272, "h": 56, "zone": "host" },
+    { "id": "vaultwarden", "name": "Vaultwarden", "tag": "Compose", "sub": "vaultwarden/server:latest · :8003",
+      "x": 216, "y": 248, "w": 272, "h": 56, "zone": "host" },
+    { "id": "karakeep", "name": "Karakeep", "tag": "Compose", "sub": "karakeep:release · meilisearch · :3000",
+      "x": 216, "y": 320, "w": 272, "h": 56, "zone": "host" },
+    { "id": "skillweb", "name": "skill-web", "tag": "Compose", "sub": "skill-1o1-web:latest · :8085",
+      "x": 500, "y": 32, "w": 280, "h": 56, "zone": "host" },
+    { "id": "privacy", "name": "privacy", "tag": "Compose", "sub": "nginx:1.27-alpine · :8099",
+      "x": 500, "y": 104, "w": 280, "h": 56, "zone": "host" },
+    { "id": "headscale", "name": "headscale-easy", "tag": "Compose", "sub": "2.0.2 · :8086 / :8443 · :3478/udp",
+      "x": 500, "y": 176, "w": 280, "h": 56, "zone": "host" },
+    { "id": "itools", "name": "it-tools", "tag": "Compose", "sub": "it-tools:latest · :3030",
+      "x": 500, "y": 248, "w": 280, "h": 56, "zone": "host" }
+  ],
+  "edges": [
+    { "from": "npm", "to": "host", "kind": "accent",
+      "points": [[152, 212], [192, 212]] }
+  ],
+  "kindNames": { "focal": "Entrada pública" },
+  "edgeNames": { "accent": "HTTPS sobre Tailscale" }
+}
