@@ -14,3 +14,8 @@ sections:
     description: La estructura del repositorio, cómo se escribe una página y cómo se publica
     pages:
       - { path: escribir, icon: pen-line }
+  - title: Infraestructura
+    icon: server
+    description: Las cinco máquinas, la red privada que las une y el proxy que publica los dominios
+    pages:
+      - { path: infraestructura, icon: server }
