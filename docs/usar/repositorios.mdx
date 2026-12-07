@@ -1,0 +1,65 @@
+---
+title: Dar de alta un repositorio
+description: Cómo se registra en el sitio el repositorio de contenido de un proyecto, qué se elige en el formulario y qué pasa tras la primera sincronización
+order: 3
+updated: 2026-12-07
+---
+
+Un proyecto aparece en este sitio cuando su repositorio de contenido está registrado: el sitio lo clona, lo valida y publica sus páginas bajo una ruta con su nombre corto o **slug**. El repositorio puede ser el del propio proyecto, con la documentación en una carpeta, o uno dedicado solo a la documentación.
+
+## 1. Prepara el repositorio
+
+El contenido tiene que estar en la raíz del repositorio, o en una carpeta concreta:
+
+- `doc.config.yaml` con el nombre del sitio y la versión del contrato, entre comillas: `contract: "2"`.
+- `menu.yaml` con los grupos de la barra lateral.
+- `docs/index.mdx` como portada, y el resto de páginas en `docs/`.
+
+El resto de carpetas (catálogo, diagramas, estilos y skills servidas) son opcionales. La estructura completa está en [Estructura del repositorio](../escribir/estructura.mdx).
+
+## 2. Regístralo
+
+En https://colofon.madolell.com/me/repositories, o con la herramienta `add_repository` del MCP. Se piden estos datos:
+
+| Dato | Qué es |
+| --- | --- |
+| URL | La dirección HTTPS del repositorio, sin credenciales: `https://github.com/usuario/repositorio.git` |
+| Nombre para mostrar | El nombre que se ve en el sitio |
+| Slug | El nombre corto de la ruta y del índice: minúsculas, dígitos y guiones simples, hasta 63 caracteres. No se puede cambiar después |
+| Rama | La rama que se publica; por defecto `main` |
+| Carpeta de contenido | Vacía si el contenido está en la raíz; `docs` si la documentación vive dentro de un proyecto de código |
+| Credencial | Solo para repositorios privados: el usuario de una credencial guardada para ese host. Nunca un token suelto |
+
+Un repositorio privado se clona con la credencial guardada en esa misma página, que se añade una vez por host y usuario. El token no se pega en el sitio ni en el chat.
+
+## 3. Espera la primera sincronización
+
+Al añadirlo, el sitio clona el repositorio y lo sincroniza él solo cada pocos minutos. La primera vez puede tardar: se comprueba en la misma página, que muestra cómo fue la última sincronización y el commit que tiene.
+
+Si acabas de subir un cambio y no quieres esperar, `sync` en el MCP fuerza la sincronización al momento y devuelve el commit que ha quedado.
+
+## 4. Comprueba que se publica
+
+- El repositorio debe aparecer en `repositories`.
+- `index` debe listar sus páginas y `read` devolver la portada.
+- La dirección pública es `https://colofon.madolell.com/<slug>`, con la portada como «Inicio».
+
+Si algo no sale, la página del repositorio y las páginas afectadas muestran los problemas a los administradores: qué fichero, qué línea y qué mensaje.
+
+## Cuando algo falla
+
+| Síntoma | Causa | Qué hacer |
+| --- | --- | --- |
+| «Sin contenido todavía» | La rama no existe o la carpeta de contenido no tiene `doc.config.yaml` | Revisa rama y carpeta, y que el fichero esté commiteado |
+| No clona | Un repositorio privado sin credencial, o una URL con token dentro | Añade la credencial en `/me/repositories` y deja la URL limpia |
+| Todo lo anterior se ve, pero una página no | Un error en esa página | Mira el reporte de esa página: se publica el resto |
+| Cambios subidos que no aparecen | La sincronización periódica aún no ha pasado | Usa `sync` |
+| La barra lateral no cambia | `menu.yaml` roto: se mantiene la última versión válida | Corrige el YAML; el problema sale en la portada del repositorio |
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver la estructura de ficheros que se espera | [Estructura del repositorio](../escribir/estructura.mdx) |
+| Escribir la primera página | [Escribir una página](../escribir/paginas.mdx) |
+| Saber qué reporta la plataforma y por qué | [Publicar y comprobar](../escribir/publicar.mdx) |
