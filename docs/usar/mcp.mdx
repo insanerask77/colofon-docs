@@ -1,0 +1,56 @@
+---
+title: El MCP de la documentación
+description: Qué herramientas da el MCP del sitio, qué puede leer y escribir y qué hace cada grupo, sin instalar nada en el servidor
+order: 2
+updated: 2026-12-07
+---
+
+El MCP del sitio está en `https://colofon.madolell.com/mcp` y se autentica con la API key en `x-api-key`. Da al agente las mismas operaciones que la web, sin que tenga que clonar nada: leer páginas, buscar, editar el contenido de un repositorio que pueda editar y sincronizarlo con su remoto.
+
+## Qué puede hacer
+
+| Grupo | Herramientas | Para qué |
+| --- | --- | --- |
+| Lectura | `repositories`, `index`, `read`, `entity`, `search` | Ver qué repositorios hay, listar sus páginas, leer una página o un apartado, consultar una ficha del catálogo y buscar por palabras |
+| Skills | `skills`, `skill` | Listar e instalar las skills que sirve el sitio, incluidas las de cada proyecto |
+| Repositorios propios | `my_repositories`, `add_repository`, `update_repository`, `sync` | Listarlos, añadir uno, cambiar nombre, URL, rama, carpeta o credencial, y sincronizarlo al momento |
+| Escritura | `list_files`, `read_files`, `commit_files` | Leer los ficheros de contenido y publicar cambios en un solo commit que la plataforma valida, sube y sincroniza |
+| Avisos | `notify`, `notices`, `notices_sent`, `notice_reply`, `notice_withdraw` | Avisar a miembros de una organización y responder o retirar avisos |
+| APIs y secretos | `apis`, `api_operations`, `api_operation`, `api_call`, `api_upload`, `api_save`, `api_document`, `api_delete`, `secrets`, `request` | Llamar a las APIs que el usuario ha registrado con los secretos que guarda, sin que el agente vea sus valores |
+| Servidores | `ssh_servers`, `ssh_credentials`, `ssh_save_server`, `ssh_delete_server`, `ssh_save_group`, `ssh_delete_group`, `ssh` | Ejecutar comandos en los servidores dados de alta, con la credencial oculta |
+| MCP alojados | `mcp_servers`, `mcp_tools`, `mcp_call` | Usar los servidores MCP que un administrador instala en el sitio |
+
+Los tres últimos grupos dependen de lo que el servidor tenga configurado y de lo que el usuario haya dado de alta; si no hay ninguno, las herramientas responden vacío.
+
+## Leer y escribir
+
+- `read` devuelve una página en Markdown; si la ruta acaba en `#apartado`, solo ese apartado.
+- `index` lista todas las páginas de un repositorio con su ruta.
+- `entity` mira una ficha del catálogo: sus campos, las páginas que la citan y las fichas que apuntan a ella.
+- `list_files` y `read_files` leen el contenido del repositorio desde su rama, con el commit de cabeza. Ese commit es la base que `commit_files` necesita.
+- `commit_files` escribe ficheros enteros, sustituye un texto exacto o borra ficheros, en un solo commit: o entran todos los cambios o ninguno. La plataforma valida, sube y sincroniza, así que no hace falta clonar el repositorio ni tener credenciales de git en la máquina del agente.
+
+> [!IMPORTANT]
+> El commit va a nombre de la persona cuya API key se usa. `commit_files` está pensado para cambios que el usuario ha pedido, no para que un agente decida por su cuenta publicar.
+
+## Límites
+
+- Sin API key, el MCP no responde.
+- Solo se puede escribir en los repositorios en los que esa cuenta pueda editar: los suyos, los que le compartan con permiso de escritura y, si es administrador, los de la plataforma salvo que tengan la edición desactivada.
+- Un repositorio privado se clona con la credencial que se guarda en https://colofon.madolell.com/me/repositories, nunca con un token que se pase al agente.
+- Las credenciales y el uso compartido se gestionan solo en la web, no desde el MCP.
+
+## Cuando algo falla
+
+| Síntoma | Causa | Qué hacer |
+| --- | --- | --- |
+| `repositories` devuelve una lista vacía | La cuenta no tiene repositorios a la vista o el sitio empieza de cero | Añade uno con `add_repository` o en `/me/repositories` |
+| `commit_files` responde que la base no es la cabeza | Alguien publicó entre la lectura y el commit | Vuelve a `list_files` y repite el cambio sobre el commit nuevo |
+| El commit se sube pero la página no cambia | La plataforma aún no ha sincronizado | Llama a `sync` y vuelve a leer la página |
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Instalar las skills y conectar el MCP | [Configurar un agente](agente.mdx) |
+| Añadir un repositorio y sincronizarlo | [Dar de alta un repositorio](repositorios.mdx) |
