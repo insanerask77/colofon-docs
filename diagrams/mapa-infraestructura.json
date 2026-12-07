@@ -1,0 +1,45 @@
+{
+  "title": "Las cinco máquinas y su entrada pública",
+  "desc": "Internet entra por Nginx Proxy Manager, que corre en Hetzner Main y reparte cada dominio al puerto del servicio en su máquina. Las cinco máquinas se ven entre sí por una red Tailscale; limpiesur todavía no se ha podido leer.",
+  "width": 660,
+  "height": 424,
+  "zones": [
+    { "id": "borde", "x": 16, "y": 16, "w": 184, "h": 392, "label": "BORDE PÚBLICO" },
+    { "id": "mesh", "x": 216, "y": 16, "w": 428, "h": 392, "label": "RED TAILSCALE · 100.64.0.0/10" }
+  ],
+  "nodes": [
+    { "id": "internet", "name": "Internet", "kind": "input", "shape": "pill",
+      "x": 40, "y": 40, "w": 136, "h": 56, "zone": "borde" },
+    { "id": "npm", "name": "NPM", "tag": "Proxy", "kind": "focal",
+      "sub": ["nginx-proxy-manager", "2.17.1"],
+      "x": 40, "y": 140, "w": 136, "h": 104, "zone": "borde",
+      "info": "Termina el TLS y enruta cada dominio al puerto del servicio, casi siempre por la IP Tailscale de la máquina. Corre como contenedor en Hetzner Main." },
+    { "id": "hetzner", "name": "Hetzner Main", "tag": "VM", "sub": "95.217.210.147 · 100.84.1.41",
+      "x": 240, "y": 40, "w": 380, "h": 56, "zone": "mesh", "needs": ["npm"] },
+    { "id": "netcup", "name": "NetCup", "tag": "VM", "sub": "89.58.25.238 · 100.126.171.27",
+      "x": 240, "y": 108, "w": 380, "h": 56, "zone": "mesh", "needs": ["npm"] },
+    { "id": "easypanel", "name": "EasyPanel", "tag": "VM", "sub": "65.21.247.97 · 100.127.158.6",
+      "x": 240, "y": 176, "w": 380, "h": 56, "zone": "mesh", "needs": ["npm"] },
+    { "id": "orangepi", "name": "orangepi", "tag": "Casa", "sub": "192.168.18.130 · 100.72.65.82",
+      "x": 240, "y": 244, "w": 380, "h": 56, "zone": "mesh" },
+    { "id": "limpiesur", "name": "limpiesur", "tag": "Pendiente", "kind": "optional", "sub": "66.97.37.40 · sin leer",
+      "x": 240, "y": 312, "w": 380, "h": 56, "zone": "mesh" }
+  ],
+  "edges": [
+    { "from": "internet", "to": "npm", "kind": "accent",
+      "points": [[108, 96], [108, 140]], "label": "HTTPS:443", "at": [112, 122], "anchor": "start" },
+    { "from": "npm", "to": "hetzner", "kind": "accent",
+      "points": [[176, 192], [204, 192], [204, 68], [240, 68]] },
+    { "from": "npm", "to": "netcup",
+      "points": [[176, 192], [204, 192], [204, 136], [240, 136]] },
+    { "from": "npm", "to": "easypanel",
+      "points": [[176, 192], [204, 192], [204, 204], [240, 204]] },
+    { "from": "npm", "to": "orangepi", "kind": "dash",
+      "points": [[176, 192], [204, 192], [204, 272], [240, 272]],
+      "info": "Su única entrada es un proxy Squid en la red de casa; no publica dominios propios." },
+    { "from": "npm", "to": "limpiesur", "kind": "dash",
+      "points": [[176, 192], [204, 192], [204, 340], [240, 340]] }
+  ],
+  "kindNames": { "input": "Origen", "focal": "Punto de entrada", "optional": "Sin verificar" },
+  "edgeNames": { "accent": "Camino principal", "dash": "Sin publicar" }
+}
