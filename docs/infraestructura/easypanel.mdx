@@ -1,0 +1,58 @@
+---
+title: EasyPanel
+description: El panel, el despliegue propio de Nod y un bloque de aplicaciones de prueba sobre Docker Swarm
+order: 3
+updated: 2026-12-07
+---
+
+**EasyPanel** es la máquina de pruebas y del panel. Corre Docker Swarm con Traefik como entrada propia, y encima conviven tres cosas distintas: el propio EasyPanel, el despliegue autoalojado de Nod y un conjunto de servicios con prefijo `aws_` que parecen pruebas.
+
+| | |
+| --- | --- |
+| Nombre del host | `easypanel` |
+| Sistema | Ubuntu 24.04.3 LTS, kernel 6.18.0-061800-generic |
+| CPU | 3 vCPU AMD EPYC-Rome |
+| Memoria | 3,7 GiB, con 922 MiB disponibles y **sin swap** |
+| Disco | 75 GB, 39 GB usados, **34 GB libres (54%)** |
+| Red | 65.21.247.97 · Tailscale 100.127.158.6 |
+| Encendida desde | 22 días |
+
+<Diagram id="despliegue-easypanel" />
+
+## Contenedores
+
+| Pila | Carpeta | Contenedores | Puertos publicados |
+| --- | --- | --- | --- |
+| EasyPanel | — | `traefik:3.6.7`, `easypanel:latest` | 80, 443, 3000 |
+| Nod | `/opt/nod/deployment/self-host` | servidor, workspace, runtime `node:24.21.0`, `postgres:17-alpine`, navegador, red del workspace | 4310 |
+| nocodb | — | `nocodb:latest`, `redis:7`, `postgres:15` | interno |
+| cloudreve | — | `cloudreve:4.14.1`, `redis:7`, `postgres:17` | interno |
+| beszel | — | `henrygd/beszel:0.20.0` | 8090 |
+| registro | — | `registry:3.0.0` | interno |
+| gotenberg | — | `gotenberg:8.32.0` | interno |
+| paperless | — | solo `redis:7`: **falta el contenedor de la aplicación** | interno |
+| laboratorio | `/home/ubuntu/freedium-web/docker-compose` | Caddy de freedium, `ttyd`, `docker:dind`, `cloudflared` | 6752, 6753 |
+| agentes | `/opt/tugtainer-agent` | `tugtainer-agent:1`, `socket-proxy`, `beszel-agent` | 9413 |
+
+## Cómo entra el tráfico
+
+Aquí hay **dos proxys**, y conviene no confundirlos:
+
+- **Traefik**, del propio EasyPanel, ocupa el 80 y el 443 públicos y sirve los dominios que EasyPanel gestiona.
+- **NPM**, en Hetzner, entra por la IP Tailscale y apunta al puerto de cada servicio (4310 para Nod, 9999 para el panel de fail2ban), sin pasar por Traefik.
+
+Los dos conviven porque NPM llega por la interfaz Tailscale y Traefik por la pública. No se ha comprobado qué dominios sirve Traefik.
+
+## Lo que conviene vigilar
+
+- **Sin swap y con 2,8 de 3,7 GiB usados**: es la máquina con menos margen. Un pico de memoria mata un contenedor en vez de paginar.
+- **`paperless` está a medias**: corre su Redis pero no la aplicación. O se terminó de borrar o nunca llegó a arrancar.
+- **Servicios de prueba**: casi todo el bloque `aws_` lleva nombres de test (`aws-test_docker-registry`, `aws-test_paperlessngx-redis`). No se ha comprobado si alguno se usa de verdad.
+- **`docker:dind`**: el contenedor `aws_claude-dind-1` ejecuta un Docker dentro de Docker. Es potente y también el mayor riesgo de la máquina si se expone.
+
+## ¿Dónde encuentro…?
+
+| Quiero… | Página |
+| --- | --- |
+| Ver qué dominio llega a cada puerto de esta máquina | [El proxy y los dominios](proxy.mdx) |
+| Ver las otras máquinas | [Infraestructura](index.mdx) |
